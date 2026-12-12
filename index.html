@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ef">
+    <title>Germany Master's Shortlist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Germany Master's Shortlist home">
+          <span class="brand-mark" aria-hidden="true">D</span>
+          <span>grad<span class="brand-accent">route</span></span>
+        </a>
+        <div class="topbar-actions">
+          <div class="topbar-note"><span class="status-dot"></span> Saved to your local database</div>
+          <button id="theme-toggle" class="button button-outline theme-toggle" type="button" aria-pressed="false">
+            <span id="theme-icon" class="theme-icon" aria-hidden="true">☾</span>
+            <span id="theme-toggle-label">Dark mode</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT CHAPTER, WELL RESEARCHED</p>
+            <p class="hero-description">Compare English-taught IT and cybersecurity master's programs, weigh what matters, and build a shortlist that feels right for you.</p>
+            <div class="hero-actions">
+              <button class="button button-primary hero-button" type="button" data-open-form>
+                <span aria-hidden="true">+</span> Add a university
+              </button>
+              <a class="button button-outline daad-link" href="https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/" target="_blank" rel="noopener noreferrer">
+                DAAD Scholarship Database <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="sun-disc"></div>
+            <div class="art-label art-label-top">YOUR FUTURE<br>STARTS HERE</div>
+            <div class="art-city">
+              <span class="city-block city-block-one"></span>
+              <span class="city-block city-block-two"></span>
+              <span class="city-block city-block-three"></span>
+              <span class="city-tower"></span>
+              <span class="city-roof"></span>
+              <span class="city-base"></span>
+            </div>
+            <div class="art-label art-label-bottom">01 — 16<br>FEDERAL STATES</div>
+            <span class="art-sparkle sparkle-one">✳</span>
+            <span class="art-sparkle sparkle-two">✳</span>
+          </div>
+        </section>
+
+        <section class="research-notes-section" aria-labelledby="research-notes-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">YOUR RESEARCH SPACE</p>
+              <h2 id="research-notes-heading">General research notes <span class="count-badge" id="research-note-count">0</span></h2>
+            </div>
+            <button id="add-research-note" class="button button-outline" type="button"><span aria-hidden="true">+</span> Add a note</button>
+          </div>
+          <p class="research-notes-intro">Save research, questions, and reminders separately from your university entries.</p>
+          <p id="research-notes-error" class="storage-error" role="alert" hidden></p>
+          <div id="research-note-list" class="research-note-list"></div>
+          <p id="research-note-empty" class="research-note-empty" hidden>No general research notes yet. Add one to keep track of ideas and research that apply beyond a single university.</p>
+        </section>
+
+        <section class="workspace" aria-labelledby="shortlist-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">YOUR RESEARCH BOARD</p>
+              <h2 id="shortlist-heading">University shortlist <span class="count-badge" id="university-count">0</span></h2>
+            </div>
+            <button class="button button-outline" type="button" data-open-form><span aria-hidden="true">+</span> Add university</button>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-box">
+              <span class="search-icon" aria-hidden="true"></span>
+              <span class="visually-hidden">Search universities</span>
+              <input id="search-input" type="search" placeholder="Search university or city…" autocomplete="off">
+            </label>
+            <label class="sort-control">
+              <span>Sort by</span>
+              <select id="sort-select" aria-label="Sort universities">
+                <option value="rating">Highest rated</option>
+                <option value="recent">Recently added</option>
+                <option value="name">Name A–Z</option>
+              </select>
+            </label>
+          </div>
+
+          <p id="storage-error" class="storage-error" role="alert" hidden></p>
+          <div id="university-list" class="university-list"></div>
+          <div id="empty-state" class="empty-state">
+            <div class="empty-icon" aria-hidden="true"><span>+</span></div>
+            <h3>Your shortlist starts here</h3>
+            <p>Add universities you’re considering. You can compare program details, costs, accommodation, and your own ratings and notes.</p>
+            <button class="button button-primary" type="button" data-open-form>Add your first university <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="privacy-note"><span aria-hidden="true">↗</span> Your research is saved in a SQLite database on this computer.</p>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span class="brand footer-brand"><span class="brand-mark" aria-hidden="true">D</span> grad<span class="brand-accent">route</span></span>
+        <span>A clearer path to your master's in Germany.</span>
+      </footer>
+    </div>
+
+    <dialog id="university-dialog" class="university-dialog">
+      <form id="university-form" method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">BUILD YOUR SHORTLIST</p>
+            <h2 id="dialog-title">Add a university</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-form aria-label="Close form">×</button>
+        </div>
+        <p class="form-intro">Capture what you know now. You can come back and update your research anytime.</p>
+        <input id="university-id" type="hidden">
+
+        <div class="form-grid">
+          <label class="field field-wide">University name <span class="required">*</span>
+            <input id="name-input" name="name" required maxlength="100" placeholder="e.g. Technical University of Munich">
+          </label>
+          <label class="field">City
+            <input id="city-input" name="city" maxlength="80" placeholder="e.g. Munich">
+          </label>
+          <label class="field">Campus / street address
+            <input id="address-input" name="address" maxlength="200" placeholder="e.g. Arcisstraße 21, 80333 Munich">
+          </label>
+          <div class="program-options field-wide">
+            <div class="program-option">
+              <label class="field">Master's option 1
+                <input id="program-input" name="program" maxlength="120" placeholder="e.g. M.Sc. Cybersecurity">
+              </label>
+              <label class="field">Course modules / what is taught
+                <textarea id="modules-input" name="modules" rows="2" maxlength="1200" placeholder="e.g. Network security, cryptography, penetration testing…"></textarea>
+              </label>
+              <label class="field">Course website link
+                <input id="course-url-input" name="courseUrl" type="url" maxlength="2048" placeholder="https://www.university.de/course">
+              </label>
+              <label class="field">Master's handbook link
+                <input id="handbook-input" name="handbook" type="url" maxlength="2048" placeholder="https://www.university.de/program-handbook.pdf">
+              </label>
+              <label class="field">Admission procedure information
+                <textarea id="admission-input" name="admission" rows="3" maxlength="1200" placeholder="Describe application steps, required documents, entrance tests, or interviews…"></textarea>
+              </label>
+              <label class="field">Summer semester application deadline
+                <input id="summer-deadline-input" name="summerDeadline" maxlength="120" placeholder="e.g. 15 January">
+              </label>
+              <label class="field">Winter semester application deadline
+                <input id="winter-deadline-input" name="winterDeadline" maxlength="120" placeholder="e.g. 15 July">
+              </label>
+            </div>
+            <div id="second-program-option" class="program-option" hidden>
+              <label class="field">Master's option 2
+                <input id="second-program-input" name="secondProgram" maxlength="120" placeholder="e.g. M.Sc. Computer Science">
+              </label>
+              <label class="field">Course modules / what is taught
+                <textarea id="second-modules-input" name="secondModules" rows="2" maxlength="1200" placeholder="List the main modules or topics taught…"></textarea>
+              </label>
+              <label class="field">Course website link
+                <input id="second-course-url-input" name="secondCourseUrl" type="url" maxlength="2048" placeholder="https://www.university.de/course">
+              </label>
+              <label class="field">Master's handbook link
+                <input id="second-handbook-input" name="secondHandbook" type="url" maxlength="2048" placeholder="https://www.university.de/program-handbook.pdf">
+              </label>
+              <label class="field">Admission procedure information
+                <textarea id="second-admission-input" name="secondAdmission" rows="3" maxlength="1200" placeholder="Describe application steps, required documents, entrance tests, or interviews…"></textarea>
+              </label>
+              <label class="field">Summer semester application deadline
+                <input id="second-summer-deadline-input" name="secondSummerDeadline" maxlength="120" placeholder="e.g. 15 January">
+              </label>
+              <label class="field">Winter semester application deadline
+                <input id="second-winter-deadline-input" name="secondWinterDeadline" maxlength="120" placeholder="e.g. 15 July">
+              </label>
+              <button id="remove-second-program" class="button button-text remove-program-button" type="button">Remove second option</button>
+            </div>
+            <button id="add-second-program" class="button button-outline add-program-button" type="button">+ Add a second master's option</button>
+          </div>
+          <label class="field field-wide">University website
+            <input id="website-input" name="website" type="url" maxlength="2048" placeholder="https://www.university.de">
+          </label>
+          <label class="field">Tuition / semester fees
+            <input id="tuition-input" name="tuition" maxlength="100" placeholder="e.g. €150 per semester">
+          </label>
+          <label class="field">Estimated monthly living costs
+            <input id="living-input" name="living" maxlength="100" placeholder="e.g. €950–€1,200">
+          </label>
+          <label class="field">Accommodation / student housing
+            <input id="housing-input" name="housing" maxlength="140" placeholder="Availability, cost, or link to check">
+          </label>
+          <label class="field">Accommodation website / application link
+            <input id="housing-url-input" name="housingUrl" type="url" maxlength="2048" placeholder="https://www.student-services.de/accommodation">
+          </label>
+          <label class="field">General application deadline <span class="field-hint">If shared across both options</span>
+            <input id="deadline-input" name="deadline" maxlength="80" placeholder="e.g. 15 July (verify for your program)">
+          </label>
+        </div>
+
+        <fieldset class="ratings-fieldset">
+          <legend>Your ratings <span>1 = low · 5 = excellent · optional</span></legend>
+          <div id="ratings-inputs" class="ratings-inputs"></div>
+        </fieldset>
+
+        <div class="form-grid notes-grid">
+          <label class="field">Pros <span class="field-hint">One per line</span>
+            <textarea id="pros-input" name="pros" rows="3" maxlength="1000" placeholder="Strong computer science reputation&#10;Good public transport"></textarea>
+          </label>
+          <label class="field">Cons <span class="field-hint">One per line</span>
+            <textarea id="cons-input" name="cons" rows="3" maxlength="1000" placeholder="Competitive admission&#10;High housing demand"></textarea>
+          </label>
+          <label class="field field-wide">Research notes / links
+            <textarea id="notes-input" name="notes" rows="2" maxlength="1000" placeholder="Save source links, questions to check, or application notes…"></textarea>
+          </label>
+        </div>
+
+        <div class="dialog-actions">
+          <button class="button button-text" type="button" data-close-form>Cancel</button>
+          <button class="button button-primary" type="submit">Save university <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="research-note-dialog" class="university-dialog">
+      <form id="research-note-form" method="dialog">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">GENERAL RESEARCH</p>
+            <h2 id="research-note-dialog-title">Add a research note</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-research-note aria-label="Close note form">×</button>
+        </div>
+        <p class="form-intro">This note is saved separately and is not tied to a university.</p>
+        <input id="research-note-id" type="hidden">
+        <div class="form-grid">
+          <label class="field field-wide">Title
+            <input id="research-note-title" required maxlength="120" placeholder="e.g. Visa application research">
+          </label>
+          <label class="field field-wide">Research note
+            <textarea id="research-note-content" required rows="7" maxlength="5000" placeholder="Add your research, questions, reminders, or useful links…"></textarea>
+          </label>
+        </div>
+        <div class="dialog-actions">
+          <button class="button button-text" type="button" data-close-research-note>Cancel</button>
+          <button class="button button-primary" type="submit">Save note <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="university-card-template">
+      <article class="university-card">
+        <div class="card-top">
+          <div class="card-identity">
+            <button class="university-monogram" type="button"></button>
+            <div><h3 class="university-name"></h3><p class="university-location"></p></div>
+          </div>
+          <div class="card-actions">
+            <span class="overall-rating" title="Average of your rated criteria"></span>
+            <button class="icon-button edit-button" type="button" aria-label="Edit university">✎</button>
+            <button class="icon-button delete-button" type="button" aria-label="Delete university">×</button>
+          </div>
+        </div>
+        <div class="program-list"></div>
+        <div class="detail-grid"></div>
+        <div class="ratings-display"></div>
+        <div class="card-bottom">
+          <div class="pros-cons"></div>
+          <div class="notes-block"></div>
+        </div>
+      </article>
+    </template>
+    <input id="university-photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+  </body>
+</html>
